@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "kyb-merchant-onboarding": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "src/mcp_server.py"]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# kyb-merchant-onboarding-orchestrator
+# KYB Merchant Onboarding Orchestrator
 
 A local Model Context Protocol (MCP) underwriting tool that checks UK Companies House records, screens directors and PSC > 25% owners against UK OFSI sanctions, pulls policy rules from SQLite FTS5, and pauses risky applications for human sign-off with a SHA-256 hash-chain audit log (£0 runtime cost)
 

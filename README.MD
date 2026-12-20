@@ -1,10 +1,9 @@
 # KYB Merchant Onboarding Orchestrator
 [![Compliance & Audit Verification](https://github.com/rma10000/kyb-merchant-onboarding-orchestrator/actions/workflows/kyb_merchonboard.yml/badge.svg)](https://github.com/rma10000/kyb-merchant-onboarding-orchestrator/actions/workflows/kyb_merchonboard.yml)
 
-A local Model Context Protocol (MCP) underwriting tool that checks UK Companies House records, screens directors and PSC > 25% owners against UK OFSI sanctions, pulls policy rules from SQLite FTS5, and pauses risky applications for human sign-off with a SHA-256 hash-chain audit log (£0 runtime cost)
+A local MCP tool that runs UK merchant onboarding checks—verifying Companies House status, screening directors and >25% owners against UK sanctions, looking up SQLite policy rules, and pausing risky applications for human sign-off with a tamper-evident audit log (£0 runtime cost).
 
-When a merchant applies to take payments, compliance teams usually lose hours jumping between Companies House, sanctions lists, the merchant's website, and internal policy docs just to clear a single application.
-
+When a business applies to take payments, compliance teams often spend hours jumping between company registries, sanctions lists, websites, and policy docs just to review one application.
 
 ## Why I Built This
 

@@ -28,8 +28,11 @@ How a merchant application moves through idempotency checks, deterministic KYB r
 Each merchant application goes through four local steps backed by SQLite and markdown policy runbooks
 
 **1. MCP Tools (src/mcp_server.py):** Exposes four stdio tools (submit_and_evaluate_merchant, approve_or_reject_review, verify_audit_chain, query_onboarding_queue).
+
 **2. Idempotency Gate (src/mcp_server.py):** Hashes incoming payloads with SHA-256. Exact replays return the saved result; modified replays (like a changed bank_sort_code) flag PAYLOAD_CONFLICT_DETECTED and move to REVIEW_REQUIRED.
+
 **3. KYB & Policy Lookup (src/rules_engine.py, src/workflow.py):** Checks Companies House status, UK OFSI sanctions (exact vs. fuzzy DOB matches and PSC > 25% owners), and website-to-MCC alignment, then fetches matching clauses from runbooks/uk_kyb_policy.md via SQLite FTS5.
+
 **4. Hash-Chain Audit & Sign-Off (src/db.py):** Links every evaluation and human decision via SHA256(prev_hash + payload_json) in audit_events, verifiable anytime with verify_audit_chain().
 
 
@@ -109,5 +112,5 @@ Key choices made to keep compliance decisions deterministic, auditable, and free
   └── README.md
 ```
 
-## Test Resutls 
+## Test Results
 ![Results](docs/kybresultsbyrt.png)
